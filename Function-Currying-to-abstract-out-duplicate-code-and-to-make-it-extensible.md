@@ -8,7 +8,7 @@ To check whether a fruit is in the house compound the co-ordinate of the fruit h
 
 Instead of hardcoding the co-ordinates of the house, I wrote a function which takes as parameters the co-ordinates of the house. It returns a function which then takes the co-ordinates of the fruit and returns whether it fell within the house compound or not
 
-`
+```
 function setCoordinateForHouse(houseStartCoordinate, houseEndCoordinate) {
     
     function isFruitInHouse(fruitCoordinate) {
@@ -21,11 +21,11 @@ function setCoordinateForHouse(houseStartCoordinate, houseEndCoordinate) {
     
     return isFruitInHouse;
 }
-`
+```
 
 Likewise, to get the co-ordinates of the fruit, I wrote a function that takes the co-ordinates of the fruit tree. It returns another function which takes as parameter the distance of the fruit from the tree and returns the co-ordinate
 
-`
+```
 function setFruitTreeCoordinate(fruitTreeCoordinate) {
     return function(fruitDistance) {
         
@@ -34,11 +34,11 @@ function setFruitTreeCoordinate(fruitTreeCoordinate) {
         return fruitPosition;
     }   
 }
-`
+```
 
 The main function that uses the above functions to return the number of fruits that fell in the house compound
 
-`
+```
 function main() {
 
 // s, t are co-ordinates for the house
@@ -59,11 +59,12 @@ function main() {
     console.log(numOfOrangesInHouse);
 
 }
-`
+```
 
 The hardcoded approach to this problem using a for loop would have been
 
-`acount=0
+```
+acount=0
 for i in apple:
     if s<=a+i<=t:
         acount+=1
@@ -72,7 +73,8 @@ for i in orange:
     if s<=b+i<=t:
         ocount+=1
 print acount
-print ocount`
+print ocount
+```
 
 With currying I can add more houses and trees. For every tree or house added I'll have to generate new functions based on the abstract functions by setting new parameters for the co-ordinates for the house or tree. 
 
@@ -82,25 +84,25 @@ In the case of hard coded approach, for every tree added, there will be another 
 
 *With function currying we'll declare m variables, give them the co-ordinates of the respective houses, and get a function that'll return whether a fruit is within its co-ordinates or not given the co-ordinates of the fruit.*
 
-`
+```
 var isFruitInHouse1 = setCoordinateForHouse(s1, t1);
 var isFruitInHouse2 = setCoordinateForHouse(s2, t2);
 var isFruitInHouse3 = setCoordinateForHouse(s3, t3);
 .
 .
 m times
-`
+```
 
 *Likewise to find out the positions of the fruits we'll have to declare n variables, give them the co-ordinates of the respective fruit trees, and get a function that'll return the co-ordinates of the fruit given the distance at which the fruit fell from the tree*
 
-`
+```
 var getFruit1Position = setFruitTreeCoordinate(a1);
 var getFruit2Position = setFruitTreeCoordinate(a2);
 var getFruit3Position = setFruitTreeCoordinate(a3);
 .
 .
 n times
-`
+```
 
 I feel that with currying these functions can be extended to n dimensions with little repetition of code. Currently the problem is in a single dimension. If I was to increase the complexity of the problem from a single dimension to three dimensions (or n dimensions), in my approach, I'll only have to change code at one point in the abstract functions. Whereas in the hardcoded approach the code will have to changed within each for loop in the condition statement of if. 
 
