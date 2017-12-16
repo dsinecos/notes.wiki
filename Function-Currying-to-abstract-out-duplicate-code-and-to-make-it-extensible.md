@@ -8,7 +8,8 @@ To check whether a fruit is in the house compound the co-ordinate of the fruit h
 
 Instead of hardcoding the co-ordinates of the house, I wrote a function which takes as parameters the co-ordinates of the house. It returns a function which then takes the co-ordinates of the fruit and returns whether it fell within the house compound or not
 
-`function setCoordinateForHouse(houseStartCoordinate, houseEndCoordinate) {
+`
+function setCoordinateForHouse(houseStartCoordinate, houseEndCoordinate) {
     
     function isFruitInHouse(fruitCoordinate) {
         if(fruitCoordinate >= houseStartCoordinate && fruitCoordinate <= houseEndCoordinate) {
@@ -19,22 +20,26 @@ Instead of hardcoding the co-ordinates of the house, I wrote a function which ta
     }
     
     return isFruitInHouse;
-}`
+}
+`
 
 Likewise, to get the co-ordinates of the fruit, I wrote a function that takes the co-ordinates of the fruit tree. It returns another function which takes as parameter the distance of the fruit from the tree and returns the co-ordinate
 
-`function setFruitTreeCoordinate(fruitTreeCoordinate) {
+`
+function setFruitTreeCoordinate(fruitTreeCoordinate) {
     return function(fruitDistance) {
         
         var fruitPosition = fruitTreeCoordinate + fruitDistance
         
         return fruitPosition;
     }   
-}`
+}
+`
 
 The main function that uses the above functions to return the number of fruits that fell in the house compound
 
-`function main() {
+`
+function main() {
 
 // s, t are co-ordinates for the house
 // a, b are co-ordinates for the fruit tree
@@ -53,9 +58,11 @@ The main function that uses the above functions to return the number of fruits t
     console.log(numOfApplesInHouse);
     console.log(numOfOrangesInHouse);
 
-}`
+}
+`
 
 The hardcoded approach to this problem using a for loop would have been
+
 `acount=0
 for i in apple:
     if s<=a+i<=t:
@@ -75,7 +82,8 @@ In the case of hard coded approach, for every tree added, there will be another 
 
 *With function currying we'll declare m variables, give them the co-ordinates of the respective houses, and get a function that'll return whether a fruit is within its co-ordinates or not given the co-ordinates of the fruit.*
 
-`var isFruitInHouse1 = setCoordinateForHouse(s1, t1);
+`
+var isFruitInHouse1 = setCoordinateForHouse(s1, t1);
 var isFruitInHouse2 = setCoordinateForHouse(s2, t2);
 var isFruitInHouse3 = setCoordinateForHouse(s3, t3);
 .
@@ -85,7 +93,8 @@ m times
 
 *Likewise to find out the positions of the fruits we'll have to declare n variables, give them the co-ordinates of the respective fruit trees, and get a function that'll return the co-ordinates of the fruit given the distance at which the fruit fell from the tree*
 
-`var getFruit1Position = setFruitTreeCoordinate(a1);
+`
+var getFruit1Position = setFruitTreeCoordinate(a1);
 var getFruit2Position = setFruitTreeCoordinate(a2);
 var getFruit3Position = setFruitTreeCoordinate(a3);
 .
