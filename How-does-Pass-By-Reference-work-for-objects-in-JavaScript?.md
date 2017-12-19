@@ -1,4 +1,4 @@
-I was learning to implement a Linked List where in I got confused about how objects are passed by reference in JavaScript
+I was learning to implement a Linked List where in I got confused about how objects are passed by reference in JavaScript. Skip to experiment section 
 
 ### Problem
 ```
@@ -24,8 +24,10 @@ class LinkedList {
 
 const nodeOne = new Node({name: 'Inserted already'});
 const list = new LinkedList();
+
 list.head = nodeOne;
 list.insertFirst({hoye: "Inserted next"});
+
 console.log(list);
 ```
 
@@ -41,7 +43,7 @@ LinkedList {
 
 After list.head is assigned the value of nodeOne, it carries a reference to the nodeOne object. Next when the insertFirst command is used, another node is created.
 
-My question is does the next property of this node points to list.head which in turn points to nodeOne object or the next property of the new node is directly assigned the reference within list.head which is the reference of nodeOne object?
+My question is does the next property of this node point to list.head which in turn points to nodeOne object or the next property of the new node is directly assigned the reference within list.head which is the reference of nodeOne object?
 
 If it was the first, that is the next property of the new node pointed to list.head which in turn pointed to nodeOne, when list.head is reassigned, the next property would also get reassigned and it would basically result in a circular reference. Since this did not happen the case should be latter ie next property of the new node is directly assigned the reference within list.head which is the reference of nodeOne object which is why it remains unaffected even when list.head is reassigned.
 
@@ -162,6 +164,51 @@ It is because of this that when I reassign the values of ```obj```, the output f
 ### Conclusion 
 When passing by reference you store the reference to the end object and not to the variable that carries the reference to that object.
 
+### What is the effect of the above conclusion on writing code?
+
+When we create a module we export functions using ```module.exports = function() {}``` or ```exports.propertyName = function() {}``` We don't export functions using ```exports = function() {}```. 
+
+This is because when a module is imported it is wrapped as an IIFE (Immediately Invoked Function Expression). This IIFE has ```exports``` as an argument which has a value passed to it by reference from the Node source code. If we were to assign a value to ```exports``` directly we would end up changing what ```exports``` points to without modifying what the object that was passed to ```exports``` in the argument. 
+
+The effect would be similar to how it is in the following code
+
+```
+var obj = {
+    name: "How exports works?"
+};
+
+function passByReference1 (dummyExports) {
+    dummyExports = function() {
+
+    } 
+}
+
+passByReference1(obj);
+console.log(obj);
+
+function passByReference2 (dummyExports) {
+    dummyExports.fn = function() {
+
+    }
+}
+
+passByReference2(obj);
+console.log(obj);
+```
+
+Output
+
+```
+{ name: 'How exports works?' }
+{ name: 'How exports works?', fn: [Function] }
+```
+
+In the first case ```passByReference1``` ```obj``` is unaffected by the assignment of the ```dummyExports``` argument. In the second case ```passByReference2``` ```obj``` is assigned the function against the property name ```fn```.
+
+When we use ```exports.propertyName``` since exports has a reference to the object passed to it in argument, we attach the ```propertyName``` to that object using its reference in exports. 
+
 __Learnt From__
 
 I was learning about Linked Lists that triggered this question : [Udemy Course - The Coding Interview Bootcamp: Algorithms + Data Structures by Stephen Grider](https://www.udemy.com/coding-interview-bootcamp-algorithms-and-data-structure/) (Section 21)
+
+I learned about Modules and export from [Udemy Course - Learn and Understand NodeJS by Anthony Alicea](https://www.udemy.com/understand-nodejs/)
