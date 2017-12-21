@@ -35,7 +35,7 @@ ReferenceError: b is not defined
 
 Where as in case of ```let``` it cannot be used until the it has been both declared and assigned a value . Since ```console.log(b)``` occurs before declaration and assignment ```let b = 20``` we get ```Reference error: b is not defined```
 
-### Problem - Explain the difference in output using ```var``` and ```let```
+#### Problem - Explain the difference in output using ```var``` and ```let```
 
 ```
 for(var i = 0; i < 5; i++) {
@@ -70,5 +70,6 @@ In the first for loop, the functions are placed in the event queue and when the 
 
 My current understanding is that ```let``` creates a new variable (pointing to a new place in the memory) each time the for loop is run. There are thus five variables in that execution context named 'i' each pointing at a different location in memory. Therefore when the function is put on to event queue it points to a unique 'i' in the memory carrying the value of 'i' during that loop.
 
+#### Query
 *I don't understand how ```let``` is working in each for loop. If ```let``` creates a new 'i' in each for loop why doesn't that 'i' have the value of zero or undefined instead of the incremented value during that for loop. Where does 'i' get assigned the value as in the current for loop?*
 
